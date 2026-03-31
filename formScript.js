@@ -1,8 +1,10 @@
 const form = document.getElementById("userForm");
 const tableBody = document.getElementById("tableBody");
-const users = [];
+const users = JSON.parse(localStorage.getItem("users")) || [];
 
 let editingId = null;
+
+renderTable();
 
 function handleUserEdit(id) {
   const editUser = users.find((u) => u.id === id);
@@ -47,7 +49,12 @@ function handleUserDelete(id) {
   if (index !== -1) {
     users.splice(index, 1);
   }
+  updateLocalStorage();
   renderTable();
+}
+
+function updateLocalStorage(){
+  localStorage.setItem("users",JSON.stringify(users));
 }
 
 form.addEventListener("submit", function (e) {
@@ -88,6 +95,7 @@ form.addEventListener("submit", function (e) {
     };
     users.push(newUser);
   }
+  updateLocalStorage();
   renderTable();
   form.reset();
 });
