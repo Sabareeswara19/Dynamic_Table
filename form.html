@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From</title>
+    <link rel="stylesheet" href="formStyling.css" />
+    <script src="formScript.js" defer></script>
+  </head>
+  <body>
+    <div class="outer_box">
+      <form id="userForm">
+        <label for="fname">Firstname:</label><br />
+        <input type="text" id="fname" name="firstname" required /><br />
+
+        <label for="lname">Lastname:</label><br />
+        <input type="text" id="lname" name="lastname" required /><br />
+
+        <label for="email">Email:</label><br />
+        <input type="email" id="email" name="email" required /><br />
+
+        <input type="radio" id="male" name="gender" value="Male" required />
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="female" />
+        <label for="gender">Female</label>
+
+        <input type="radio" id="others" name="gender" value="others" />
+        <label for="others">Others</label>
+
+        <br />
+        <input type="submit" />
+      </form>
+    </div>
+
+    <table
+      border="1"
+      id="userTable"
+      class="tableList"
+    >
+      <thead id="tableHead">
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Gender</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="tableBody"></tbody>
+    </table>
+  </body>
+</html>
